@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="ts-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C6FF"/>
+      <stop offset="100%" stop-color="#8A2BE2"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Rounded square outline -->
+  <rect x="2" y="2" width="44" height="44" rx="12" stroke="url(#ts-grad)" stroke-width="3" />
+  
+  <!-- Large speech bubble -->
+  <path d="M12 25C12 16 18 10 27 10C36 10 42 16 42 25C42 34 36 40 27 40C24 40 21.5 39 19.5 37.5L11 41L13.5 33.5C12.5 31 12 28 12 25Z" stroke="url(#ts-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Small overlapping speech bubble (with white fill to mask the large bubble line behind it) -->
+  <path d="M26 34C26 29 30 25 35 25C40 25 44 29 44 34C44 39 40 43 35 43C33.5 43 32 42.5 30.5 41.5L25 44L26.5 39.5C26 38 26 36 26 34Z" fill="white" stroke="url(#ts-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
