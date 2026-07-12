@@ -24,7 +24,7 @@
 
 ## 📸 Preview
 
-![TalkSphere Screenshot](frontend/public/screenshot.png)
+![TalkSphere Screenshot](frontend/public/Screenshot.png)
 
 ---
 
