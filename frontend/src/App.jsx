@@ -7,11 +7,12 @@ import { useAuth } from "@clerk/react";
 import PageLoader from "./components/PageLoader";
 import { useAuthStore } from "./store/useAuthStore";
 import { useEffect } from "react";
+import { axiosInstance } from "./lib/axios";
 
 import { Toaster } from "react-hot-toast";
 
 function App() {
-  const { isSignedIn, isLoaded } = useAuth();
+  const { isSignedIn, isLoaded, getToken } = useAuth();
 
   // option 1
   // const { checkAuth, isCheckingAuth, clearAuth } = useAuthStore();
@@ -20,6 +21,20 @@ function App() {
   const clearAuth = useAuthStore((state) => state.clearAuth);
   const checkAuth = useAuthStore((state) => state.checkAuth);
   const isCheckingAuth = useAuthStore((state) => state.isCheckingAuth);
+
+  useEffect(() => {
+    const interceptor = axiosInstance.interceptors.request.use(async (config) => {
+      if (isSignedIn) {
+        const token = await getToken();
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    });
+
+    return () => {
+      axiosInstance.interceptors.request.eject(interceptor);
+    };
+  }, [isSignedIn, getToken]);
 
   useEffect(() => {
     if (!isLoaded) return;
