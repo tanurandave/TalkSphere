@@ -17,8 +17,8 @@ import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
 import { app, server } from "./lib/socket.js";
 
-const PORT = process.env.PORT;
-const FRONTEND_URL = process.env.FRONTEND_URL;
+const PORT = process.env.PORT || 3000;
+const FRONTEND_URL = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, "") : "http://localhost:5173";
 
 const publicDir = path.join(process.cwd(), "public");
 
@@ -26,7 +26,11 @@ const publicDir = path.join(process.cwd(), "public");
 app.use("/api/webhooks/clerk", express.raw({ type: "application/json" }), clerkWebhook);
 
 app.use(express.json());
-app.use(cors({ origin: FRONTEND_URL, credentials: true }));
+app.use(cors({ 
+  origin: FRONTEND_URL, 
+  credentials: true,
+  allowedHeaders: ["Content-Type", "Authorization", "Accept"]
+}));
 app.use(clerkMiddleware());
 
 app.get("/health", (req, res) => {
